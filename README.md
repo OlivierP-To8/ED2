@@ -17,6 +17,6 @@ The game is in French only, but you don't really need to speak French in order t
 - Floppy disk image for TO9, TO8, TO8D, TO9+ (and MO5, MO6, TO7/70 with CD90-351 expansion)
 - MEMO7 cartridge for TO7/70, TO9, TO8, TO8D, TO9+ (can be installed on [Mégarom T.2](https://megarom.forler.ch/fr/))
 - Audio tape for MO6 and MO5 with 64k memory extension
-- MEMO5 cartridge for MO5 and MO6
+- MEMO5 cartridge for MO5 and MO6 (can be installed on [MEMO5 MultiRom](https://www.6502man.com/Bricolages/MEMO5_multirom/MEMO5_multirom.html))
 
 See HARDWARE for installation instructions on real hardware.

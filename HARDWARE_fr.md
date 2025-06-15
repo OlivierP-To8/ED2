@@ -10,6 +10,7 @@ Il existe plusieurs méthodes pour utiliser Evil Dungeons II sur un Thomson, voi
 | Disquette créée <br/> sur PC ou Amiga | <img src="./img/2.png"><br/>Oui avec <br/> <span style="color:yellow">CD90-351</span>, <br/> DD90-352 et <br/> câble DIN 14 | <img src="./img/2.png"><br/>Oui avec <br/> <span style="color:yellow">CD90-351</span>, <br/> DD90-352 et <br/> câble DIN 14 | <img src="./img/2.png"><br/>Oui avec <br/> <span style="color:yellow">CD90-351</span>, <br/> DD90-352 et <br/> câble DIN 14 | <img src="./img/1.png"><br/>Oui | <img src="./img/1.png"><br/>Oui avec <br/> DD90-352 et <br/> câble DIN 14 | <img src="./img/1.png"><br/>Oui |
 | Disquette créée <br/> avec CC90 | <img src="./img/2.png"><br/>Oui avec <br/> CC90-232 modifié, <br/> Mégabus, <br/> <span style="color:yellow">CD90-351</span>, <br/> câble DIN 14 <br/> et DD90-352 | <img src="./img/2.png"><br/>Oui avec <br/> CC90-232 modifié, <br/> Mégabus, <br/> <span style="color:yellow">CD90-351</span>, <br/> câble DIN 14 <br/> et DD90-352 | <img src="./img/2.png"><br/>Oui avec <br/> CC90-232, <br/> <span style="color:yellow">CD90-351</span>, <br/> câble DIN 14 <br/> et DD90-352 | <img src="./img/1.png"><br/>Oui avec <br/> CC90-232 | <img src="./img/2.png"><br/>Oui avec <br/> CC90-232 modifié, <br/> câble DIN 14 <br/> et DD90-352 | <img src="./img/2.png"><br/>Oui avec <br/> CC90-232 modifié |
 | Mégarom T.2 | <img src="./img/0.png"><br/>Non | <img src="./img/0.png"><br/>Non | <img src="./img/2.png"><br/>Oui après <br/> installation | <img src="./img/2.png"><br/>Oui après <br/> installation | <img src="./img/2.png"><br/>Oui après <br/> installation | <img src="./img/2.png"><br/>Oui après <br/> installation |
+| MEMO5 MultiRom | <img src="./img/2.png"><br/>Oui après <br/> installation | <img src="./img/2.png"><br/>Oui après <br/> installation | <img src="./img/0.png"><br/>Non | <img src="./img/0.png"><br/>Non | <img src="./img/0.png"><br/>Non | <img src="./img/0.png"><br/>Non |
 
 N.B. : le <span style="color:yellow">CD90-351</span> est peu courant.
 
@@ -144,3 +145,12 @@ Pensez à créer de la même façon une disquette physique ayant le contenu de c
 La Mégarom T.2 est une cartouche MEMO7 (pour TO uniquement) dont le contenu peut être mis à jour depuis le Thomson.
 
 La disquette **ED2MegaromT2** permet, après avoir sauvegardé le contenu de la cartouche, d'y installer Evil Dungeons II, avec possibilité de remise en l'état initial depuis la sauvegarde faite. Il faut donc passer par la même étape de création de disquette émulée ou physique que pour **ED2**, mais une fois l'installation faite, le jeu est facilement jouable sans disquette.
+
+# [MEMO5 MultiRom](https://www.6502man.com/Bricolages/MEMO5_multirom/MEMO5_multirom.html)
+
+La MEMO5 MultiRom est une cartouche MEMO5 (pour MO uniquement) dont le contenu est de 512 Ko, avec commutation de page spécifique, qui permet donc d'y mettre les 64 Ko d'ED2.
+
+Le fichier **ED2MultiRom.eprom** est à graver sur l'eeprom W27C040 de la cartouche MULTIROM.
+
+Seul ED2 sera présent sur la cartouche, sans menu de sélection, car la fonctionnalité "multi rom" n'est possible en l'état actuel des outils qu'avec des roms de 16 Ko.
+

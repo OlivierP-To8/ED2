@@ -17440,6 +17440,7 @@ CopyINIT
 	rts
 
 SetRomPage
+	IFEQ MultiRom
     ; test si l'espace cartouche est une page de RAM (MO6) ou l'extension mémoire 64K (MO5)
     ldx #$EFFB
     lda ,x
@@ -17462,6 +17463,12 @@ SetRomPageROM
     abx
     ldb ,x
 SetRomPageEnd
+	ENDC
+
+	IFEQ MultiRom-1
+    addb $EFFC      ; ajoute la page à utiliser à la première page d'ED2 dans l'eprom
+    stb $A8FF       ; change la page courante
+	ENDC
     rts
 
 
