@@ -20,3 +20,6 @@ The game is in French only, but you don't really need to speak French in order t
 - MEMO5 cartridge for MO5 and MO6 (can be installed on [MEMO5 MultiRom](https://www.6502man.com/Bricolages/MEMO5_multirom/MEMO5_multirom.html))
 
 See HARDWARE for installation instructions on real hardware.
+
+You can play it online at [https://OlivierP-To8.github.io/ED2/emul/](https://OlivierP-To8.github.io/ED2/emul/)
+
