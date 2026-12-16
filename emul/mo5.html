@@ -1,80 +1,221 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no"/>
-<title>Thomson MO5 emulator</title>
-<style type="text/css">
-body {
-    margin: 0;
-    background-color: black;
-    color: #777;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-}
-.game {
-    margin: 0;
-    border: 0;
-    width: 672px;
-    height: 432px;
-    overflow: hidden;
-    display: block;
-    image-rendering: optimizeSpeed;
-    image-rendering: -moz-crisp-edges;
-    image-rendering: -o-crisp-edges;
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: optimize-contrast;
-    image-rendering: crisp-edges;
-    image-rendering: pixelated;
-    -ms-interpolation-mode: nearest-neighbor;
-}
-footer {
-    margin-top: 16px;
-    font-size: 13px;
-    background-color: transparent;
-}
-footer a {
-    color: #888;
-    text-decoration: none;
-}
-footer a:hover {
-    color: #fff;
-    text-decoration: underline;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evil Dungeons II - Thomson MO5 Emulator (YAME)</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #d32f2f;
+            margin: 0 0 4px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .subtitle {
+            color: #9e9e9e;
+            font-size: 0.9em;
+            margin: 0;
+        }
+        .main-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .side-panel {
+            flex: 1;
+            min-width: 330px;
+            max-width: 440px;
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            margin-top: 3px;
+            padding: 18px;
+        }
+        .emulator-box {
+            flex: 0 0 auto;
+            background-color: #1e1e1e;
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .game {
+            margin: 0;
+            border: 0;
+            width: 672px;
+            height: 432px;
+            overflow: hidden;
+            display: block;
+            image-rendering: optimizeSpeed;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: -o-crisp-edges;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: optimize-contrast;
+            image-rendering: crisp-edges;
+            image-rendering: pixelated;
+            -ms-interpolation-mode: nearest-neighbor;
+        }
+        h2 {
+            color: #ff9800;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+            margin-top: 0;
+            font-size: 1.15em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88em;
+        }
+        th, td {
+            padding: 8px 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #2c2c2c;
+            color: #ff9800;
+        }
+        kbd {
+            background-color: #333;
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 6px 6px;
+            font-family: monospace;
+            font-weight: bold;
+            color: #fff;
+            white-space: nowrap;
+        }
+        .hud-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.88em;
+        }
+        .hud-item {
+            background-color: #252525;
+            padding: 5px 5px;
+            border-left: 3px solid #d32f2f;
+            border-radius: 4px;
+        }
+        .hud-item strong {
+            color: #fff;
+        }
+        footer {
+            margin-top: 25px;
+            color: #757575;
+            font-size: 0.85em;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
-  <canvas class="game" id="canvas" oncontextmenu="event.preventDefault()"></canvas>
-  <script type="text/javascript">
-    var Module = {
-        preRun: [],
-        postRun: [ ],
-        print: (function() {
-            return function(text) {
-                text = Array.prototype.slice.call(arguments).join(' ');
-                console.log(text);
+
+    <header>
+        <h1>Evil Dungeons II</h1>
+        <p class="subtitle">by Modernester (2024)</p>
+    </header>
+
+    <div class="main-container">
+
+        <aside class="side-panel">
+            <h2>Touches par défaut</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Touche</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><kbd>Haut</kbd> / <kbd>Bas</kbd></td><td>Avancer / Reculer</td></tr>
+                    <tr><td><kbd>Gauche</kbd> / <kbd>Droite</kbd></td><td>Tourner d'1/4 tour à gauche / droite</td></tr>
+                    <tr><td><kbd>Espace</kbd></td><td>Feu avec l'arme sélectionnée</td></tr>
+                    <tr><td><kbd>B</kbd></td><td>Lancer le sort sélectionné</td></tr>
+                    <tr><td><kbd>M</kbd></td><td>Affichage de la map</td></tr>
+                    <tr><td><kbd>C</kbd> / <kbd>V</kbd></td><td>Pas à gauche / droite</td></tr>
+                    <tr><td><kbd>E</kbd> / <kbd>R</kbd></td><td>Arme précédente / suivante</td></tr>
+                    <tr><td><kbd>D</kbd> / <kbd>F</kbd></td><td>Sort précédent / suivant</td></tr>
+                    <tr><td><kbd>1</kbd> à <kbd>5</kbd></td><td>Utiliser l'objet 1 à 5</td></tr>
+                    <tr><td><kbd>Q</kbd></td><td>Quitter la partie</td></tr>
+                </tbody>
+            </table>
+        </aside>
+
+        <main class="emulator-box">
+            <canvas class="game" id="canvas" oncontextmenu="event.preventDefault()"></canvas>
+            <script type="text/javascript">
+            var Module = {
+                preRun: [],
+                postRun: [ ],
+                print: (function() {
+                    return function(text) {
+                        text = Array.prototype.slice.call(arguments).join(' ');
+                        console.log(text);
+                    };
+                })(),
+                printErr: function(text) {
+                    text = Array.prototype.slice.call(arguments).join(' ');
+                    console.error(text);
+                },
+                canvas: (function() {
+                    var canvas = document.getElementById('canvas');
+                    canvas.addEventListener("webglcontextlost", function(e) { alert('FIXME: WebGL context lost, please reload the page'); e.preventDefault(); }, false);
+                    return canvas;
+                })(),
+                setStatus: function(text) { },
+                monitorRunDependencies: function(left) { },
             };
-        })(),
-        printErr: function(text) {
-            text = Array.prototype.slice.call(arguments).join(' ');
-            console.error(text);
-        },
-        canvas: (function() {
-            var canvas = document.getElementById('canvas');
-            canvas.addEventListener("webglcontextlost", function(e) { alert('FIXME: WebGL context lost, please reload the page'); e.preventDefault(); }, false);
-            return canvas;
-        })(),
-        setStatus: function(text) { },
-        monitorRunDependencies: function(left) { },
-    };
-    window.onerror = function(event) {
-        console.log("onerror: " + event);
-    };
-  </script>
-  <script async type="text/javascript" src="mo5.js"></script>
-  <footer>Propulsé par <a href="https://github.com/scemino/yame">YAME (Yet Another MO5 Emulator)</a>. Merci à Scemino</footer>
+            window.onerror = function(event) {
+                console.log("onerror: " + event);
+            };
+            </script>
+            <script async type="text/javascript" src="mo5.js"></script>
+        </main>
+
+        <aside class="side-panel">
+            <h2>Repères de l'écran de jeu</h2>
+            <div class="hud-list">
+                <div class="hud-item"><strong>Haut droite :</strong> Clés, Mini-map et Boussole</div>
+                <div class="hud-item"><strong>Grimoire :</strong> Sort courant et coût en mana</div>
+                <div class="hud-item"><strong>Bas gauche :</strong> Arme courante et munitions</div>
+                <div class="hud-item"><strong>Jauges :</strong> Vie (cœur), Bouclier, Mana</div>
+                <div class="hud-item">
+                    <strong>Bas droite :</strong> Inventaire
+                    <table style="margin-top: 15px;">
+                        <tbody>
+                            <tr><td><img src="images/1.png"></td><td><kbd>1</kbd></td><td><strong>Invulnérabilité (20s) :</strong> Aucun dégât subi.</td></tr>
+                            <tr><td><img src="images/2.png"></td><td><kbd>2</kbd></td><td><strong>Lévitation (20s) :</strong> Ne tombe pas dans les trous.</td></tr>
+                            <tr><td><img src="images/3.png"></td><td><kbd>3</kbd></td><td><strong>Potion de vie :</strong> Régénère toute la vie.</td></tr>
+                            <tr><td><img src="images/4.png"></td><td><kbd>4</kbd></td><td><strong>Bouclier :</strong> Régénère tout le bouclier.</td></tr>
+                            <tr><td><img src="images/5.png"></td><td><kbd>5</kbd></td><td><strong>Potion de mana :</strong> Régénère tout le mana.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+        </aside>
+
+    </div>
+
+    <footer>Propulsé par <a href="https://github.com/scemino/yame">YAME (Yet Another MO5 Emulator)</a>. Merci à Scemino</footer>
+
 </body>
 </html>
+
